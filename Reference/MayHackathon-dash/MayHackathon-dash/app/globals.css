@@ -1,0 +1,631 @@
+@import "tailwindcss";
+
+/* Make Tailwind's `dark:` variant class-based, driven by the `.dark`
+   class on <html> that we toggle in components/ThemeProvider.tsx. The v4
+   default is media-query based, which would leave existing authed pages
+   (bg-white dark:bg-zinc-950 ...) stuck on the light branch whenever
+   the user's OS theme is light — producing bright white cards on top of
+   our dark body. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────
+   VoiceBridge Design System — Obsidian Technical Grid
+   Tokens, animations, and a small set of opt-in component
+   classes used by the landing page. Authenticated app pages
+   are intentionally NOT restyled by this file — they keep
+   their existing Tailwind utility classes. The cinematic
+   grid background is gated to `.landing-shell` so it only
+   appears on the marketing landing page.
+   ───────────────────────────────────────────────────── */
+
+:root {
+  --background: #050506;
+  --foreground: #fafafa;
+  --font-sans: var(--font-geist-sans), Inter, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --bg-primary: #050506;
+  --bg-elevated: #0a0a0c;
+  --bg-subtle: #111113;
+  --bg-glass: rgba(10, 10, 12, 0.8);
+  --bg-glass-hover: rgba(17, 17, 19, 0.9);
+
+  --border-default: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(164, 120, 100, 0.30);
+  --border-glass: rgba(255, 255, 255, 0.04);
+
+  /* Mocha Mousse + Cream Tan accents */
+  --accent: #A47864;
+  --accent-hover: #E9D0C2;
+  --accent-glow: rgba(164, 120, 100, 0.08);
+  --accent-glow-strong: rgba(164, 120, 100, 0.18);
+  --accent-text: #E9D0C2;
+
+  --voice: #E9D0C2;
+  --voice-glow: rgba(233, 208, 194, 0.08);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --text-inverse: #050506;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  --shadow-card: 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card-hover: 0 0 16px rgba(164, 120, 100, 0.08), 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow-glow-accent: 0 0 20px rgba(164, 120, 100, 0.18);
+
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --radial-bg: radial-gradient(circle at 50% 30%, transparent 35%, #050506 75%);
+
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #050506;
+  --btn-primary-border: #ffffff;
+  --btn-primary-hover-bg: #f4f4f5;
+  --btn-primary-hover-border: #f4f4f5;
+  --btn-primary-shadow: rgba(255, 255, 255, 0.2);
+
+  --btn-secondary-border: rgba(255, 255, 255, 0.14);
+  --btn-secondary-hover-bg: rgba(255, 255, 255, 0.05);
+  --btn-secondary-hover-border: rgba(255, 255, 255, 0.25);
+
+  --input-bg: #09090b;
+  --input-border: rgba(255, 255, 255, 0.10);
+  --input-focus-bg: #0d0d10;
+}
+
+html.light {
+  --background: #F2EFE5;
+  --foreground: #1F1A17;
+
+  --bg-primary: #F2EFE5;
+  --bg-elevated: #FAFAF6;
+  --bg-subtle: #FAFAF6;
+  --bg-glass: rgba(242, 239, 229, 0.85);
+  --bg-glass-hover: rgba(250, 250, 246, 0.95);
+
+  --border-default: #E8E2D5;
+  --border-hover: rgba(74, 59, 54, 0.15);
+  --border-accent: rgba(164, 120, 100, 0.25);
+  --border-glass: rgba(74, 59, 54, 0.08);
+
+  --accent: #A47864;
+  --accent-hover: #4A3B36;
+  --accent-glow: rgba(164, 120, 100, 0.06);
+  --accent-glow-strong: rgba(164, 120, 100, 0.15);
+  --accent-text: #4A3B36;
+
+  --voice: #0891b2;
+
+  --text-primary: #1F1A17;
+  --text-secondary: #6B5D54;
+  --text-muted: #8C7C73;
+  --text-inverse: #fafafa;
+
+  --shadow-card: 0 0 1px rgba(74, 59, 54, 0.08);
+  --shadow-card-hover: 0 0 16px rgba(164, 120, 100, 0.06), 0 0 1px rgba(164, 120, 100, 0.1);
+  --shadow-glow-accent: 0 0 20px rgba(164, 120, 100, 0.15);
+
+  --grid-line: rgba(74, 59, 54, 0.075);
+  --radial-bg: radial-gradient(circle at 50% 30%, transparent 35%, #F2EFE5 75%);
+
+  --btn-primary-bg: #4A3B36;
+  --btn-primary-text: #FAFAF6;
+  --btn-primary-border: #4A3B36;
+  --btn-primary-hover-bg: #A47864;
+  --btn-primary-hover-border: #A47864;
+  --btn-primary-shadow: rgba(74, 59, 54, 0.15);
+
+  --btn-secondary-border: rgba(74, 59, 54, 0.20);
+  --btn-secondary-hover-bg: rgba(74, 59, 54, 0.05);
+  --btn-secondary-hover-border: rgba(74, 59, 54, 0.30);
+
+  --input-bg: #FAFAF6;
+  --input-border: rgba(74, 59, 54, 0.12);
+  --input-focus-bg: #ffffff;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-hover: var(--border-hover);
+  --color-border-accent: var(--border-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  /* Apply the blueprint background layout globally to all pages */
+  background-image:
+    var(--radial-bg),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center top;
+}
+
+/* Custom Global Semantic Overrides to map standard Tailwind utilities to the VoiceBridge Theme */
+.bg-white {
+  background-color: var(--bg-elevated) !important;
+}
+.bg-zinc-50 {
+  background-color: var(--bg-subtle) !important;
+}
+.bg-zinc-100 {
+  background-color: var(--bg-subtle) !important;
+}
+.dark .bg-zinc-950 {
+  background-color: var(--bg-primary) !important;
+}
+.border-zinc-200 {
+  border-color: var(--border-default) !important;
+}
+.dark .border-zinc-800 {
+  border-color: var(--border-default) !important;
+}
+.text-zinc-900 {
+  color: var(--text-primary) !important;
+}
+.dark .text-zinc-50 {
+  color: var(--text-primary) !important;
+}
+.text-zinc-600 {
+  color: var(--text-secondary) !important;
+}
+.dark .text-zinc-400 {
+  color: var(--text-secondary) !important;
+}
+.text-zinc-700 {
+  color: var(--text-secondary) !important;
+}
+.dark .text-zinc-300 {
+  color: var(--text-secondary) !important;
+}
+.text-zinc-800 {
+  color: var(--text-primary) !important;
+}
+.dark .text-zinc-200 {
+  color: var(--text-primary) !important;
+}
+.text-zinc-500 {
+  color: var(--text-muted) !important;
+}
+.dark .text-zinc-500 {
+  color: var(--text-muted) !important;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ── Opt-in component classes ── */
+.glass-nav {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-default);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  position: relative;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border-radius: 6px;
+  border: 1px solid var(--btn-primary-border);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-primary:hover {
+  background: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+  box-shadow: 0 0 15px var(--btn-primary-shadow);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-secondary:hover {
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  transform: translateY(-1px);
+}
+.btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  outline: none;
+  font-family: var(--font-mono);
+  transition: all 0.2s ease;
+  min-height: 44px;
+  font-size: 16px;
+}
+.glass-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow-strong);
+  background: var(--input-focus-bg);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--text-primary) 35%, var(--accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  border: 1px solid var(--border-default);
+  background: rgba(255, 255, 255, 0.02);
+}
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background-color: var(--text-muted);
+}
+.status-pill-active {
+  border-color: var(--border-accent);
+  background: var(--accent-glow);
+  color: var(--accent-text);
+}
+.status-pill-active .status-dot {
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.5s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.scale-in { animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.delay-50 { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0.4; }
+  50% { opacity: 0.2; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s step-start infinite; }
+
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.waveform { display: flex; align-items: center; gap: 2px; height: 20px; }
+.waveform-bar {
+  width: 2px;
+  height: 100%;
+  background-color: var(--accent);
+  animation: soundwave 1.2s ease-in-out infinite alternate;
+  border-radius: 1px;
+}
+@keyframes soundwave {
+  0% { transform: scaleY(0.15); }
+  100% { transform: scaleY(1); }
+}
+
+/* Floating particle */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: particle-float var(--duration, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes particle-float {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.1; }
+  100% { transform: translateY(-60px) scale(0); opacity: 0; }
+}
+
+/* Hero ambient glow blob */
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-glow-1 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(164, 120, 100, 0.18) 0%, transparent 70%);
+  top: -120px;
+  right: -60px;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-glow-2 {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(233, 208, 194, 0.10) 0%, transparent 70%);
+  bottom: 40px;
+  left: -60px;
+  animation: float 6s ease-in-out 2s infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Step number badge */
+.step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-glow-strong);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.feature-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.feature-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-subtle);
+  transform: translateY(-2px);
+}
+
+/* Logo visibility by theme */
+html.light .theme-logo-light { display: block !important; }
+html.light .theme-logo-dark { display: none !important; }
+html.dark .theme-logo-light { display: none !important; }
+html.dark .theme-logo-dark { display: block !important; }
+
+.text-balance { text-wrap: balance; }
+
+/* Responsive hero */
+@media (max-width: 390px) {
+  .responsive-hero-title { font-size: 2.25rem; line-height: 1.1; }
+}
+
+/* Status pill variants (success / error) used by note + export status badges */
+.status-pill-success {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.08);
+  color: #6ee7b7;
+}
+.status-pill-success .status-dot {
+  background-color: var(--success);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+html.light .status-pill-success { color: #047857; }
+
+.status-pill-error {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+}
+.status-pill-error .status-dot {
+  background-color: var(--error);
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+html.light .status-pill-error { color: #b91c1c; }
+
+/* Mobile bottom nav — only renders on /app/* and shows under md breakpoint */
+.mobile-nav {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid var(--border-default);
+}
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px 4px;
+  border-radius: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.mobile-nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+}
+.mobile-nav-item.active {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+html.light .mobile-nav-item:hover {
+  background: rgba(74, 59, 54, 0.04);
+}
+
+/* ── New animation additions — Site Audit 2026-05 ── */
+
+/* Slide in from left */
+.slide-in-left {
+  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide in from top (for session strip) */
+.slide-in-down {
+  animation: slideInDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide out upward (for session strip exit) */
+.slide-out-up {
+  animation: slideOutUp 0.28s ease-in forwards;
+}
+@keyframes slideOutUp {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Pulsing halo ring (for VO button recording state) */
+@keyframes pulse-halo {
+  0%   { opacity: 0.15; transform: scale(1); }
+  50%  { opacity: 0.35; transform: scale(1.06); }
+  100% { opacity: 0.15; transform: scale(1); }
+}
+.animate-pulse-halo {
+  animation: pulse-halo 2.2s ease-in-out infinite;
+}
+
+/* Orbiting arc for processing state */
+@keyframes orbit-arc {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-orbit {
+  animation: orbit-arc 1.8s linear infinite;
+}
+
+/* Word-by-word transcript fade in */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.word-in {
+  animation: word-in 0.15s ease both;
+}
+
+/* Staggered note card entrance (used by notes list) */
+.note-card-enter {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Guide ring breath */
+@keyframes ring-breathe {
+  0%, 100% { opacity: 0.08; transform: scale(1); }
+  50%       { opacity: 0.16; transform: scale(1.012); }
+}
+.animate-ring-breathe {
+  animation: ring-breathe 3s ease-in-out infinite;
+}
+.animate-ring-breathe-slow {
+  animation: ring-breathe 4.5s ease-in-out 0.8s infinite;
+}
+.animate-ring-breathe-slower {
+  animation: ring-breathe 6s ease-in-out 1.6s infinite;
+}
+
+/* Status text crossfade */
+.status-text-fade {
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+/* GPU promotion hints */
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Animate-fade-in (Tailwind alias) */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease both;
+}

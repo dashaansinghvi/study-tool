@@ -1,0 +1,5 @@
+<svg width="900" height="200" viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 40 80 L 90 80 C 120 80, 120 130, 165 130 L 215 130"
+        fill="none" stroke="#F2EFE5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270" y="135" font-family="Inter, -apple-system, system-ui, sans-serif" font-weight="500" font-size="76" fill="#F2EFE5" letter-spacing="-1.5">voicebridge</text>
+</svg>

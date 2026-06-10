@@ -1,0 +1,181 @@
+/* ======================================================
+   LUMINA — ANIMATIONS & MICRO-INTERACTIONS
+   animations.css
+====================================================== */
+
+/* ── Keyframes ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200px 0; }
+  to { background-position: calc(200px + 100%) 0; }
+}
+
+@keyframes typewriter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Skeleton Loading ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+/* ── Typing cursor ── */
+.typing-cursor::after {
+  content: '▋';
+  animation: typewriter 0.7s step-end infinite;
+  color: var(--brand-primary);
+  font-size: 0.9em;
+}
+
+/* ── Floating orb background effect ── */
+.floating-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(80px);
+  animation: float 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(108, 140, 255, 0.04);
+  top: 10%;
+  right: 5%;
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(167, 139, 250, 0.04);
+  bottom: 20%;
+  left: 10%;
+  animation-delay: 3s;
+}
+
+/* ── Interactive hover effects ── */
+.hover-lift {
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.hover-glow {
+  transition: box-shadow var(--transition-smooth);
+}
+.hover-glow:hover {
+  box-shadow: var(--shadow-brand);
+}
+
+/* ── Stat number animation ── */
+.stat-value {
+  transition: all 0.3s ease;
+}
+
+/* ── Page transitions ── */
+.page-enter {
+  animation: pageFadeIn 0.3s ease forwards;
+}
+
+/* ── Panic Mode pulse effect ── */
+.panic-btn:hover .panic-btn-icon {
+  animation: pulse 0.8s ease infinite;
+}
+
+/* ── Progress animations ── */
+.progress-fill, .mastery-fill, .wb-bar-fill, .burnout-fill {
+  animation: progressGrow 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes progressGrow {
+  from { width: 0 !important; }
+}
+
+/* ── Message streaming cursor ── */
+.stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--brand-primary);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.7s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Confetti spark for goal completion ── */
+@keyframes sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(90deg); opacity: 0; }
+}
+.goal-complete-spark {
+  animation: sparkle 0.6s ease forwards;
+}
+
+/* ── Number counter animation ── */
+.counter-animate {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Accordion/collapse ── */
+.collapsible-content {
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  max-height: 0;
+  opacity: 0;
+}
+.collapsible-content.open {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .coach-layout { grid-template-columns: 1fr; }
+  .panic-dashboard-grid { grid-template-columns: 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .wellbeing-layout { grid-template-columns: 1fr; }
+  .goals-layout { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  :root { --sidebar-width: 0px; }
+  .sidebar { display: none; }
+  .page { padding: var(--space-5); }
+  .ob-title { font-size: 1.6rem; }
+  .dashboard-stats { grid-template-columns: 1fr 1fr; }
+  .card-grid-3, .card-grid-4 { grid-template-columns: 1fr 1fr; }
+}

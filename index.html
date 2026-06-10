@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumina — Your AI-powered personalized learning & wellbeing companion. Study smarter, stress less." />
+  <title>Lumina — AI Learning Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<!-- ======================== ONBOARDING ======================== -->
+<div id="onboarding-overlay" class="onboarding-overlay active">
+  <div class="onboarding-bg-glow"></div>
+  <div class="onboarding-container">
+    <div class="onboarding-logo">
+      <div class="logo-orb"></div>
+      <span class="logo-text">lumina</span>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <div class="onboarding-step active" id="ob-step-1">
+      <div class="ob-step-header">
+        <div class="ob-step-badge">Welcome</div>
+        <h1 class="ob-title">Your learning, <em>your way</em></h1>
+        <p class="ob-subtitle">Lumina adapts to who you are — your interests, your pace, your goals. Let's build your profile in 2 minutes.</p>
+      </div>
+      <div class="ob-welcome-cards">
+        <div class="ob-feature-card">
+          <div class="ob-feature-text">
+            <strong>Personalized Explanations</strong>
+            <span>Concepts explained using your interests</span>
+          </div>
+        </div>
+        <div class="ob-feature-card">
+          <div class="ob-feature-text">
+            <strong>Panic Mode</strong>
+            <span>Emergency exam prep — calm & effective</span>
+          </div>
+        </div>
+        <div class="ob-feature-card">
+          <div class="ob-feature-text">
+            <strong>Wellbeing First</strong>
+            <span>Study sustainably, without burning out</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="ob-start-btn" onclick="nextStep(1)">Get Started →</button>
+    </div>
+
+    <!-- Step 2: Basic Info -->
+    <div class="onboarding-step" id="ob-step-2">
+      <div class="ob-step-header">
+        <div class="ob-step-badge">Step 1 of 3</div>
+        <h2 class="ob-title">Nice to meet you</h2>
+        <p class="ob-subtitle">Tell us a little about yourself.</p>
+      </div>
+      <div class="ob-form">
+        <div class="form-group">
+          <label class="form-label" for="ob-name">What should we call you?</label>
+          <input class="form-input" id="ob-name" type="text" placeholder="Your name or nickname" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">What stage are you at?</label>
+          <div class="chip-group" id="ob-stage-group">
+            <button class="chip" onclick="selectChip(this, 'stage')">School</button>
+            <button class="chip" onclick="selectChip(this, 'stage')">University</button>
+            <button class="chip" onclick="selectChip(this, 'stage')">Competitive Exams</button>
+            <button class="chip" onclick="selectChip(this, 'stage')">Self-Studying</button>
+            <button class="chip" onclick="selectChip(this, 'stage')">Professional Development</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-goal">What's your main academic goal right now?</label>
+          <input class="form-input" id="ob-goal" type="text" placeholder="e.g. Pass my A-levels, prepare for NEET, finish my degree..." />
+        </div>
+      </div>
+      <div class="ob-nav">
+        <button class="btn btn-ghost" onclick="prevStep(2)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Interests -->
+    <div class="onboarding-step" id="ob-step-3">
+      <div class="ob-step-header">
+        <div class="ob-step-badge">Step 2 of 3</div>
+        <h2 class="ob-title">What do you love?</h2>
+        <p class="ob-subtitle">This is how we'll make boring concepts click. Select everything that applies — the more, the better.</p>
+      </div>
+      <div class="ob-interests-grid">
+        <div class="interest-category">
+          <h4>Sports</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">Football</button>
+            <button class="chip" onclick="toggleInterest(this)">Cricket</button>
+            <button class="chip" onclick="toggleInterest(this)">Basketball</button>
+            <button class="chip" onclick="toggleInterest(this)">Formula 1</button>
+            <button class="chip" onclick="toggleInterest(this)">Tennis</button>
+            <button class="chip" onclick="toggleInterest(this)">Chess</button>
+          </div>
+        </div>
+        <div class="interest-category">
+          <h4>Gaming</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">RPGs</button>
+            <button class="chip" onclick="toggleInterest(this)">Strategy Games</button>
+            <button class="chip" onclick="toggleInterest(this)">FPS Games</button>
+            <button class="chip" onclick="toggleInterest(this)">Minecraft</button>
+            <button class="chip" onclick="toggleInterest(this)">Pokémon</button>
+          </div>
+        </div>
+        <div class="interest-category">
+          <h4>Books & Stories</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">Fantasy</button>
+            <button class="chip" onclick="toggleInterest(this)">Sci-Fi</button>
+            <button class="chip" onclick="toggleInterest(this)">Mystery</button>
+            <button class="chip" onclick="toggleInterest(this)">Manga / Anime</button>
+            <button class="chip" onclick="toggleInterest(this)">Non-Fiction</button>
+          </div>
+        </div>
+        <div class="interest-category">
+          <h4>Entertainment</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">Marvel / DC</button>
+            <button class="chip" onclick="toggleInterest(this)">Sci-Fi Movies</button>
+            <button class="chip" onclick="toggleInterest(this)">K-Drama</button>
+            <button class="chip" onclick="toggleInterest(this)">Cooking Shows</button>
+            <button class="chip" onclick="toggleInterest(this)">True Crime</button>
+          </div>
+        </div>
+        <div class="interest-category">
+          <h4>Music</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">Hip-Hop</button>
+            <button class="chip" onclick="toggleInterest(this)">Pop</button>
+            <button class="chip" onclick="toggleInterest(this)">Classical</button>
+            <button class="chip" onclick="toggleInterest(this)">Metal</button>
+            <button class="chip" onclick="toggleInterest(this)">EDM</button>
+          </div>
+        </div>
+        <div class="interest-category">
+          <h4>Other</h4>
+          <div class="chip-group">
+            <button class="chip" onclick="toggleInterest(this)">Cooking</button>
+            <button class="chip" onclick="toggleInterest(this)">Travel</button>
+            <button class="chip" onclick="toggleInterest(this)">Fashion</button>
+            <button class="chip" onclick="toggleInterest(this)">Entrepreneurship</button>
+            <button class="chip" onclick="toggleInterest(this)">Art & Design</button>
+          </div>
+        </div>
+      </div>
+      <div class="ob-nav">
+        <button class="btn btn-ghost" onclick="prevStep(3)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Learning Style -->
+    <div class="onboarding-step" id="ob-step-4">
+      <div class="ob-step-header">
+        <div class="ob-step-badge">Step 3 of 3</div>
+        <h2 class="ob-title">How do you learn?</h2>
+        <p class="ob-subtitle">There's no wrong answer. This just helps us pitch explanations at the right level.</p>
+      </div>
+      <div class="ob-form">
+        <div class="form-group">
+          <label class="form-label">How do you prefer to study?</label>
+          <div class="chip-group">
+            <button class="chip" onclick="selectChip(this, 'style')">Short bursts (Pomodoro)</button>
+            <button class="chip" onclick="selectChip(this, 'style')">Long deep sessions</button>
+            <button class="chip" onclick="selectChip(this, 'style')">Flexible / mood-based</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Which style helps you understand best?</label>
+          <div class="chip-group">
+            <button class="chip" onclick="selectChip(this, 'explanation')">Simple analogies</button>
+            <button class="chip" onclick="selectChip(this, 'explanation')">Step-by-step logic</button>
+            <button class="chip" onclick="selectChip(this, 'explanation')">Real-world examples</button>
+            <button class="chip" onclick="selectChip(this, 'explanation')">Visuals & diagrams</button>
+            <button class="chip" onclick="selectChip(this, 'explanation')">Stories & narratives</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subjects you enjoy <span class="form-label-hint">(optional)</span></label>
+          <input class="form-input" id="ob-enjoy" type="text" placeholder="e.g. Maths, Biology, History..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subjects you struggle with <span class="form-label-hint">(optional)</span></label>
+          <input class="form-input" id="ob-struggle" type="text" placeholder="e.g. Chemistry, Essay writing..." />
+        </div>
+      </div>
+      <div class="ob-nav">
+        <button class="btn btn-ghost" onclick="prevStep(4)">← Back</button>
+        <button class="btn btn-primary btn-glow" id="ob-finish-btn" onclick="finishOnboarding()">Launch Lumina</button>
+      </div>
+    </div>
+
+    <div class="ob-progress-bar">
+      <div class="ob-progress-fill" id="ob-progress-fill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== MAIN APP ======================== -->
+<div id="app" class="app hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-orb sm"></div>
+      <span class="logo-text sm">lumina</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="navigate('study-hub')" id="nav-study-hub">
+        <span class="nav-label">Study Hub</span>
+      </button>
+      <button class="nav-item" onclick="navigate('ai-coach')" id="nav-ai-coach">
+        <span class="nav-label">AI Coach</span>
+      </button>
+      <button class="nav-item" onclick="navigate('quiz')" id="nav-quiz">
+        <span class="nav-label">Quiz Me</span>
+      </button>
+      <button class="nav-item" onclick="navigate('goals')" id="nav-goals">
+        <span class="nav-label">Goals</span>
+      </button>
+      <button class="nav-item" onclick="navigate('analytics')" id="nav-analytics">
+        <span class="nav-label">Analytics</span>
+      </button>
+      <button class="nav-item" onclick="navigate('wellbeing')" id="nav-wellbeing">
+        <span class="nav-label">Wellbeing</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="panic-btn" onclick="activatePanicMode()" id="panic-trigger-btn">
+        <span class="panic-btn-text">Panic Mode</span>
+      </button>
+      <button class="nav-item settings-btn" onclick="navigate('settings')" id="nav-settings">
+        <span class="nav-label">Settings</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <div id="page-dashboard" class="page active"></div>
+    <div id="page-study-hub" class="page"></div>
+    <div id="page-ai-coach" class="page"></div>
+    <div id="page-quiz" class="page"></div>
+    <div id="page-goals" class="page"></div>
+    <div id="page-analytics" class="page"></div>
+    <div id="page-wellbeing" class="page"></div>
+    <div id="page-settings" class="page"></div>
+    <div id="page-panic" class="page"></div>
+  </main>
+</div>
+
+<!-- ======================== MODALS ======================== -->
+<!-- Explain Modal -->
+<div class="modal-overlay hidden" id="explain-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 class="modal-title" id="explain-modal-title">Understanding this concept</h3>
+      <button class="modal-close" onclick="closeModal('explain-modal')">✕</button>
+    </div>
+    <div class="explain-tab-bar">
+      <button class="explain-tab active" onclick="switchExplainTab('beginner', this)">Beginner</button>
+      <button class="explain-tab" onclick="switchExplainTab('detailed', this)">Detailed</button>
+      <button class="explain-tab" onclick="switchExplainTab('personalized', this)">Personalized</button>
+      <button class="explain-tab" onclick="switchExplainTab('realworld', this)">Real World</button>
+      <button class="explain-tab" onclick="switchExplainTab('memory', this)">Memory Tricks</button>
+      <button class="explain-tab" onclick="switchExplainTab('mistakes', this)">Common Mistakes</button>
+      <button class="explain-tab" onclick="switchExplainTab('exam', this)">Exam Notes</button>
+    </div>
+    <div class="modal-body" id="explain-modal-body">
+      <div class="ai-response-area" id="explain-output">
+        <div class="ai-loading">
+          <div class="ai-spinner"></div>
+          <span>Lumina is thinking...</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="copyExplanation()">Copy</button>
+      <button class="btn btn-secondary btn-sm" onclick="saveToNotes()">Save to Notes</button>
+      <button class="btn btn-primary btn-sm" onclick="generateQuizFromConcept()">Quiz me on this</button>
+    </div>
+  </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal-overlay hidden" id="upload-modal">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <h3 class="modal-title">Add Study Material</h3>
+      <button class="modal-close" onclick="closeModal('upload-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-tabs">
+        <button class="upload-tab active" onclick="switchUploadTab('text', this)" id="utab-text">Paste Text</button>
+        <button class="upload-tab" onclick="switchUploadTab('pdf', this)" id="utab-pdf">Upload PDF</button>
+      </div>
+      <div id="upload-text-area" class="upload-panel active">
+        <div class="form-group">
+          <label class="form-label" for="material-title">Title</label>
+          <input class="form-input" id="material-title" type="text" placeholder="e.g. Chapter 3: Cell Biology" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="material-content">Paste your notes or text</label>
+          <textarea class="form-textarea" id="material-content" rows="10" placeholder="Paste your lecture notes, textbook chapter, or any study content here..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="material-subject">Subject</label>
+          <input class="form-input" id="material-subject" type="text" placeholder="e.g. Biology, Maths, History..." />
+        </div>
+      </div>
+      <div id="upload-pdf-area" class="upload-panel hidden">
+        <div class="file-drop-zone" id="file-drop-zone" onclick="document.getElementById('pdf-file-input').click()">
+          <p>Click to select or drag & drop a PDF</p>
+          <span class="form-hint">PDF files up to 10MB. Content will be extracted for analysis.</span>
+          <input type="file" id="pdf-file-input" accept=".pdf,.txt" class="hidden" onchange="handleFileUpload(event)" />
+        </div>
+        <div id="pdf-preview" class="hidden pdf-preview-area"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('upload-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMaterial()">Save Material</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wellbeing Check-In Modal -->
+<div class="modal-overlay hidden" id="checkin-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 class="modal-title">Daily Check-In</h3>
+      <button class="modal-close" onclick="closeModal('checkin-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="checkin-greeting" id="checkin-greeting">How are you doing today?</p>
+      <div class="checkin-sliders">
+        <div class="checkin-slider-group">
+          <label class="checkin-label">Energy Level</label>
+          <div class="slider-with-labels">
+            <span>Drained</span>
+            <input type="range" class="lumina-slider" id="slider-energy" min="1" max="10" value="5" oninput="updateSliderDisplay(this, 'energy-val')" />
+            <span>Energised</span>
+          </div>
+          <span class="slider-value" id="energy-val">5</span>
+        </div>
+        <div class="checkin-slider-group">
+          <label class="checkin-label">Stress Level</label>
+          <div class="slider-with-labels">
+            <span>Calm</span>
+            <input type="range" class="lumina-slider" id="slider-stress" min="1" max="10" value="3" oninput="updateSliderDisplay(this, 'stress-val')" />
+            <span>Overwhelmed</span>
+          </div>
+          <span class="slider-value" id="stress-val">3</span>
+        </div>
+        <div class="checkin-slider-group">
+          <label class="checkin-label">Motivation</label>
+          <div class="slider-with-labels">
+            <span>None</span>
+            <input type="range" class="lumina-slider" id="slider-motivation" min="1" max="10" value="6" oninput="updateSliderDisplay(this, 'motivation-val')" />
+            <span>Fired up</span>
+          </div>
+          <span class="slider-value" id="motivation-val">6</span>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top: 1.5rem;">
+        <label class="form-label" for="checkin-note">Anything on your mind? <span class="form-label-hint">(optional)</span></label>
+        <textarea class="form-textarea" id="checkin-note" rows="3" placeholder="A quick thought, feeling, or intention for today..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('checkin-modal')">Skip</button>
+      <button class="btn btn-primary" onclick="saveCheckin()">Save & Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Panic Mode Modal (Triage) -->
+<div class="modal-overlay hidden" id="panic-triage-modal">
+  <div class="modal modal-lg panic-triage">
+    <div class="panic-triage-header">
+      <h2>Panic Mode Activated</h2>
+      <p>Let's turn this anxiety into a plan. Take a breath — I've got you.</p>
+    </div>
+    <div class="modal-body">
+      <div class="panic-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="panic-subject">What subject?</label>
+            <input class="form-input" id="panic-subject" type="text" placeholder="e.g. Organic Chemistry, Calculus..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="panic-exam-date">When is the exam?</label>
+            <input class="form-input" id="panic-exam-date" type="datetime-local" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="panic-hours">Realistic study hours available?</label>
+            <input class="form-input" id="panic-hours" type="number" min="1" max="72" placeholder="e.g. 8" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">How confident do you feel?</label>
+            <div class="chip-group">
+              <button class="chip" onclick="selectChip(this, 'confidence')">Not at all</button>
+              <button class="chip" onclick="selectChip(this, 'confidence')">Somewhat</button>
+              <button class="chip" onclick="selectChip(this, 'confidence')">Fairly good</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="panic-topics">What topics are included? <span class="form-label-hint">(comma-separated or a paragraph)</span></label>
+          <textarea class="form-textarea" id="panic-topics" rows="3" placeholder="e.g. Integration, Differential equations, Series & sequences... or paste your syllabus here"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="panic-material">Paste any notes or material you have <span class="form-label-hint">(optional but very helpful)</span></label>
+          <textarea class="form-textarea" id="panic-material" rows="5" placeholder="Paste your lecture notes, textbook excerpts, or any content here. The more you give me, the better your plan will be."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('panic-triage-modal')">Cancel</button>
+      <button class="btn btn-panic btn-lg" onclick="generatePanicPlan()">
+        <span>Generate My Emergency Plan</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Scripts -->
+<script src="js/state.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/study-hub.js"></script>
+<script src="js/pages/ai-coach.js"></script>
+<script src="js/pages/quiz.js"></script>
+<script src="js/pages/goals.js"></script>
+<script src="js/pages/analytics.js"></script>
+<script src="js/pages/wellbeing.js"></script>
+<script src="js/pages/panic.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
